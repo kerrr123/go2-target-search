@@ -1,0 +1,17 @@
+/d435i_camera:
+  ros__parameters:
+    width: 640
+    height: 480
+    fps: 30
+    publish_rate: 0.0          # 0 = 跟 fps 一致
+    topic_prefix: /d435i
+    frame_id: camera_color_optical_frame
+    serial: ""
+    enable_depth: false
+    align_depth: true
+    publish_compressed: false
+    compressed_every_n: 10
+    jpeg_quality: 80
+    qos_reliability: reliable  # reliable | best_effort
+    qos_depth: 1
+    log_every_s: 10.0

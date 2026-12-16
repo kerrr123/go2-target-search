@@ -1,0 +1,51 @@
+/go2_servo:
+  ros__parameters:
+    target_topic: /target/state
+    cmd_topic: /cmd_vel_servo
+
+    # ---- 两道闸（默认全关）----
+    enable: false
+    dry_run: true
+    max_runtime_sec: 0.0
+
+    # ---- 运动授权门控（跨机心跳）----
+    arm_topic: /search/mode
+    arm_timeout_sec: 1.5
+
+    # ---- 控制律 ----
+    kp: 0.003              # rad/s per px
+    sign: -1.0             # wz = sign * kp * dx；见 README 的符号说明
+    max_wz: 0.40
+    deadband_px: 30.0
+    lowpass_tau: 0.15
+    min_wz: 0.0            # 转向不动时设 0.5（Go2 有最小角速度门限）
+
+    # ---- 数据新鲜度 ----
+    target_timeout: 1.5    # 超过就发零（笔记本/WSL 挂了必停）
+    lost_hold_sec: 0.30    # valid 单帧抖动时保持上次输出，避免顿挫
+    publish_rate: 15.0
+
+    # ---- 前进（v2，默认关闭）----
+    enable_approach: false # 打开才会走路；先只转向验证
+    kp_v: 0.40             # m/s per m
+    max_vx: 0.25
+    min_vx: 0.16           # 步态门限：没到位时速度不低于它，否则只倾斜不迈步
+    standoff_m: 0.70       # 目标停在这里
+    arrive_band: 0.10      # 0.60–0.80 都算到位
+    min_distance_m: 0.55   # 比这更近就停（安全；必须 < standoff_m）
+
+    # ---- 前进避障门控（H-05；只约束 vx>0，不影响转向 wz）----
+    obstacle_topic: /scan          # sensor_msgs/LaserScan（WSL go2_driver / Jetson 可见）
+    require_clear_scan: true       # 收不到/过期/前方有障碍 → vx=0（fail-safe）
+    obstacle_stop_distance: 0.55   # 前方扇区内最小有效距离 < 它就停止前进（m）
+    obstacle_fov_deg: 60.0         # 前方扇区 ±fov/2（按 angle_min/increment 判断）
+    obstacle_timeout_sec: 1.0      # 扫描数据新鲜度上限（秒）
+
+    # ---- 步态预热（仅授权后执行）----
+    prime_gait: false
+    prime_vx: 0.15
+    prime_wz: 0.30
+    prime_duration: 0.50
+    prime_settle: 2.00
+
+    log_every_sec: 1.0

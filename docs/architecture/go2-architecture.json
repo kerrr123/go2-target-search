@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Go2 语言指令目标搜索 · 全项目架构",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "output": "docs/architecture/go2-architecture.html"
+  },
+  "components": [
+    {
+      "id": "browser",
+      "type": "frontend",
+      "label": "浏览器",
+      "sublabel": "控制台 8000 · 画面 1314",
+      "tag": "录音需 localhost/HTTPS",
+      "pos": [0, 400],
+      "size": [140, 64]
+    },
+    {
+      "id": "web",
+      "type": "backend",
+      "label": "web 服务 :8000",
+      "sublabel": "Flask + 单页 · /api/*",
+      "tag": "voice.sh / query_send.py",
+      "pos": [190, 400],
+      "size": [120, 68]
+    },
+    {
+      "id": "search_manager",
+      "type": "backend",
+      "label": "search_manager",
+      "sublabel": "任务状态机 · 急停锁存",
+      "tag": "宽限 1.5 s",
+      "pos": [410, 400],
+      "size": [140, 68]
+    },
+    {
+      "id": "nav2",
+      "type": "backend",
+      "label": "go2_navigation2",
+      "sublabel": "Nav2 · AMCL + 规划",
+      "tag": "→ /cmd_vel_nav",
+      "pos": [410, 240],
+      "size": [140, 66]
+    },
+    {
+      "id": "detector",
+      "type": "backend",
+      "label": "go2_detector",
+      "sublabel": "YOLO-World + 测距",
+      "tag": "lost 1.0 s / 迟滞 0.05",
+      "pos": [190, 110],
+      "size": [140, 66]
+    },
+    {
+      "id": "mux",
+      "type": "messagebus",
+      "label": "cmd_vel_mux",
+      "sublabel": "stop/nav/scan/servo",
+      "tag": "1 s 超时 → stop",
+      "pos": [650, 400],
+      "size": [120, 66]
+    },
+    {
+      "id": "camera",
+      "type": "backend",
+      "label": "d435i_camera",
+      "sublabel": "15 fps 压缩流",
+      "tag": "Jetson 宿主",
+      "pos": [820, 110],
+      "size": [130, 66]
+    },
+    {
+      "id": "dbgstream",
+      "type": "backend",
+      "label": "go2_debug_stream",
+      "sublabel": "MJPEG :1314 · 检测框",
+      "tag": "docker dbgstream",
+      "pos": [1010, 110],
+      "size": [140, 66]
+    },
+    {
+      "id": "servo",
+      "type": "backend",
+      "label": "go2_servo",
+      "sublabel": "→ /cmd_vel_servo",
+      "tag": "servo 授权 · /scan 门",
+      "pos": [820, 250],
+      "size": [130, 66]
+    },
+    {
+      "id": "bridge",
+      "type": "security",
+      "label": "go2_bridge",
+      "sublabel": "→ /api/sport/request",
+      "tag": "授权 · Agile · 健康门",
+      "pos": [900, 400],
+      "size": [150, 70]
+    },
+    {
+      "id": "robot",
+      "type": "external",
+      "label": "Unitree Go2",
+      "sublabel": "ddsrouter · 传感器/本体",
+      "tag": "遥控器最高优先级",
+      "pos": [1170, 400],
+      "size": [130, 74]
+    },
+    {
+      "id": "ext",
+      "type": "external",
+      "label": "外部共存栈",
+      "sublabel": "go2_patrol · go2_speech",
+      "tag": "当前已 stop",
+      "pos": [900, 560],
+      "size": [150, 70]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "WSL · Ubuntu 22.04 / ROS 2 Humble · 192.168.123.20",
+      "wraps": ["web", "search_manager", "nav2", "detector", "mux"],
+      "pad": 14
+    },
+    {
+      "kind": "region",
+      "label": "Jetson · Ubuntu 20.04 / ROS 2 Foxy · 192.168.123.18",
+      "wraps": ["camera", "dbgstream", "servo", "bridge"],
+      "pad": 14
+    },
+    {
+      "kind": "region",
+      "label": "外部共存栈（systemd）",
+      "wraps": ["ext"],
+      "pad": 14
+    }
+  ],
+  "connections": [
+    { "id": "browser-web", "from": "browser", "to": "web", "label": "HTTP", "variant": "emphasis" },
+    { "id": "web-search", "from": "web", "to": "search_manager", "label": "词表 + 触发", "variant": "emphasis" },
+    { "id": "search-nav", "from": "search_manager", "to": "nav2", "label": "NavigateToPose", "variant": "emphasis" },
+    { "id": "nav-mux", "from": "nav2", "to": "mux", "label": "/cmd_vel_nav", "variant": "emphasis", "fromSide": "right", "toSide": "top" },
+    { "id": "mux-bridge", "from": "mux", "to": "bridge", "label": "/cmd_vel_mux", "variant": "emphasis" },
+    { "id": "bridge-robot", "from": "bridge", "to": "robot", "label": "/api/sport/request", "variant": "emphasis" },
+    { "id": "camera-detector", "from": "camera", "to": "detector", "label": "/d435i/.../compressed" },
+    { "id": "detector-servo", "from": "detector", "to": "servo", "label": "/target/state", "fromSide": "bottom", "toSide": "left" },
+    { "id": "servo-mux", "from": "servo", "to": "mux", "label": "/cmd_vel_servo", "fromSide": "left", "toSide": "right" },
+    { "id": "search-mux", "from": "search_manager", "to": "mux", "label": "/search/mode", "variant": "security" },
+    { "id": "camera-stream", "from": "camera", "to": "dbgstream", "label": "压缩流" },
+    { "id": "ext-robot", "from": "ext", "to": "robot", "label": "sport API 直连", "variant": "dashed" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "主链路与检测宽限",
+      "items": [
+        "/target_query 只注入词表，/search/trigger 才触发；in_view 不导航，可进 WAIT_TARGET",
+        "go2_detector：同词表不重置；lost_hold_sec=1.0 / conf_hyst=0.05；TRACKING 丢失宽限 1.5 s（已提交 24936eb）",
+        "三路速度源 → cmd_vel_mux → go2_bridge → /api/sport/request；AMCL（map 系）用于规划起点"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "安全门控",
+      "items": [
+        "触发：IDLE + 词表非空 + 非急停锁存；options 仅 IDLE，rev 确认（Web 504 pending / 409）",
+        "/search/mode 0.2 s 心跳；mux 1 s 超时 stop；abort 锁存，reset 仅清除锁存",
+        "bridge：Agile(100) + 健康门 + 空闲归还；servo：仅 mode=servo + /scan 0.55 m 避障门；C-04 参数服务关闭"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "外部边界 / 接受风险",
+      "items": [
+        "C-02 DDS 无 Security（门控非鉴权）；C-03 /api/sport/request 可直连；C-05 Jetson 弱口令；C-06 Web 无鉴权/TLS",
+        "go2_patrol / go2_speech：当前已 systemctl stop（未 disable），不受本项目门控/急停控制",
+        "执行端 1 Hz 只读状态 /go2/bridge/status、/go2/servo/status → /api/status.services → 网页服务状态卡；仅展示可复制启动命令，不提供 shell 执行接口"
+      ]
+    }
+  ]
+}

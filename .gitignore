@@ -1,0 +1,42 @@
+# ---- 临时工作区：测试脚本、抓图、日志，不入库 ----
+.tmp/
+
+# ---- 第三方代码副本（体积大，来源见 README）----
+# src-c/                前人 go2_patrol_ws / go2_webrtc_connect 等
+# unitree_ros2-master/  Unitree 官方 ROS 2 SDK
+src-c/
+unitree_ros2-master/
+
+# ---- 本地开发笔记 / 临时记录（不随仓库发布）----
+待处理.md
+交接文档.md
+安全评审报告.md
+搜索闭环操作清单.md
+新建 文本文档.txt
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# ---- ROS 2 编译产物 ----
+build/
+install/
+log/
+
+# ---- 模型权重（体积大，另行下载）----
+*.pt
+*.pth
+*.onnx
+*.engine
+weights/
+
+# ---- 编辑器 / 系统 ----
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+desktop.ini

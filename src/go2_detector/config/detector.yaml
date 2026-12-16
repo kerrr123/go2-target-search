@@ -1,0 +1,35 @@
+/go2_detector:
+  ros__parameters:
+    image_topic: /d435i/color/image_raw
+    output_topic: /target/state
+    frame_id: camera_color_optical_frame
+
+    backend: ultralytics
+    weights: yolov8s-worldv2.pt
+    classes: "black cup,white cup"
+    conf: 0.2                 # 推理阈值（放宽，让过滤器看到候选）
+    imgsz: 416
+    infer_period: 0.0         # 0 = 能多快跑多快
+
+    # 阶段 1 在真实数据上标定出来的过滤规则
+    conf_min: 0.35
+    h_min: 0.06
+    h_max: 0.60
+    ar_min: 0.2
+    ar_max: 3.0
+
+    stable_frames: 3
+    iou_min: 0.3
+    lost_frames: 3
+
+    # ---- 双相机（2026-12）----
+    # fx：把 dx_px 换成 dx_rad 用。0.0 = 没配，退回 focal_py。
+    # D435i 用 606.06；Go2 自带相机必须现场标（tools/calibrate_cameras.py）
+    focal_px: 606.06
+    # 这台相机是谁：1=d435i 2=go2自带 0=未声明
+    source: 1
+    # 本相机光轴相对 d435i 光轴的偏航角（弧度），d435i 是参考恒 0
+    yaw_offset_rad: 0.0
+
+    publish_rate: 10.0
+    log_every_s: 5.0

@@ -1,0 +1,27 @@
+# 统一用 LF。为什么重要：
+# 这个仓库的源码要同步到 Linux（Jetson / WSL）上跑 colcon。
+# 如果 git 在 Windows 上把 .sh / .py 检出成 CRLF：
+#   - .sh 会报 "bad interpreter: /bin/bash^M"
+#   - Python 的 shebang 也会失效
+# 之前的做法是每次部署后手动 sed -i 's/\r$//'，有了这个文件就不用再做了。
+* text=auto eol=lf
+
+# 明确这些必须是 LF
+*.sh    text eol=lf
+*.py    text eol=lf
+*.md    text eol=lf
+*.txt   text eol=lf
+*.msg   text eol=lf
+*.xml   text eol=lf
+*.yaml  text eol=lf
+*.yml   text eol=lf
+*.cfg   text eol=lf
+*.launch.py text eol=lf
+
+# 二进制，别碰
+*.jpg   binary
+*.jpeg  binary
+*.png   binary
+*.pt    binary
+*.onnx  binary
+*.bag   binary

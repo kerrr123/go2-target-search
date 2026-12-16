@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>go2_servo</name>
+  <version>0.1.0</version>
+  <description>
+    Visual servo layer for the Go2 semantic search stack.
+
+    v1 (this version): TURN ONLY. Consumes go2_interfaces/Target.dx_px and emits
+    geometry_msgs/Twist.angular.z so the robot rotates until the target sits in
+    the middle of the frame. No forward motion yet -- that needs the range
+    estimate that v2 will add.
+
+    Safety by construction:
+      * enable=false AND dry_run=true by default -> publishes nothing at all
+      * target data older than target_timeout -> publishes zero
+      * valid=false or |dx| inside the deadband -> publishes zero
+      * gait priming on startup: pure yaw does NOT engage the Go2 gait, so a
+        short vx+vyaw arc is sent first (see README)
+  </description>
+  <maintainer email="unitree@todo.todo">unitree</maintainer>
+  <license>MIT</license>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>go2_interfaces</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>go2_detector</name>
+  <version>0.1.0</version>
+  <description>
+    Perception layer of the Go2 semantic search stack: subscribes an image topic,
+    runs open-vocabulary detection through a pluggable backend, filters the boxes
+    with the rules calibrated on real data, requires N consecutive stable frames,
+    and publishes one go2_interfaces/Target.
+
+    Runs as its own process on purpose: CPU inference takes seconds per frame and
+    will starve an rclpy executor that shares the process with anything else.
+  </description>
+  <maintainer email="unitree@todo.todo">unitree</maintainer>
+  <license>MIT</license>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>go2_interfaces</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-opencv</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

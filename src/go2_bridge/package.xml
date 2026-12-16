@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>go2_bridge</name>
+  <version>0.1.0</version>
+  <description>
+    Motion bridge for the Go2 semantic search stack: /cmd_vel (geometry_msgs/Twist)
+    -> /api/sport/request (unitree_api/Request), API id 1008 Move / 1003 StopMove.
+
+    Safety-first by construction:
+      * both enable_motion AND dry_run must be set before anything is sent
+      * speed clamp, deadband, NaN guard, soft start
+      * 500 ms command timeout -> StopMove
+      * optional max_runtime_sec hard stop
+      * SwitchJoystick(1027) handover (a physical remote silently steals the
+        chassis and makes Move a no-op)
+      * StopMove x3 on shutdown
+  </description>
+  <maintainer email="unitree@todo.todo">unitree</maintainer>
+  <license>MIT</license>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

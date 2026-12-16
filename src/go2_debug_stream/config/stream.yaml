@@ -1,0 +1,12 @@
+/debug_stream:
+  ros__parameters:
+    topic: /d435i/color/image_raw
+    host: 0.0.0.0
+    port: 1314
+    stream_fps: 15.0
+    jpeg_quality: 75
+    overlay: true
+    enable_inference: true
+    weights: yolov8s-worldv2.pt
+    classes: "black cup,white cup"
+    conf: 0.2

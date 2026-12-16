@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>d435i_camera</name>
+  <version>0.1.0</version>
+  <description>
+    Minimal Intel RealSense D435i color-stream publisher for ROS 2 Foxy.
+    Talks to pyrealsense2 directly, so it does NOT depend on realsense-ros
+    (which has no Foxy binaries and is painful to build on Jetson).
+  </description>
+  <maintainer email="unitree@todo.todo">unitree</maintainer>
+  <license>MIT</license>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-opencv</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

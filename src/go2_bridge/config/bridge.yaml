@@ -1,0 +1,49 @@
+/go2_bridge:
+  ros__parameters:
+    cmd_vel_topic: /cmd_vel_mux
+    sport_request_topic: /api/sport/request
+
+    # ---- 两道安全闸（默认都不开，改这里前先想清楚）----
+    enable_motion: false
+    dry_run: true
+    max_runtime_sec: 0.0        # >0 时到点强制停并锁死
+
+    # ---- 限幅 ----
+    max_vx: 0.30
+    max_vy: 0.0                 # 默认禁横移
+    max_vyaw: 0.60
+    deadband: 0.02
+    min_turn_vyaw: 0.0          # 原地转向不动时设 0.5（前人实测门限）
+
+    # ---- 时序 ----
+    command_timeout: 0.50       # 超时归零
+    soft_start_sec: 0.30        # 一阶软启动时间常数
+    retrigger_interval: 0.50    # 底盘会忽略长期不变的 Move
+    publish_rate: 20.0
+    log_every_sec: 1.0
+
+    # ---- 夺权 ----
+    claim_joystick: true
+    claim_retry_sec: 3.0
+    idle_release_sec: 1.0       # C-08：armed 且已夺权时连续无非零 cmd 这么久即归还
+
+    # ---- 健康门（H-07；/lf/lowstate = unitree_go/LowState）----
+    require_health_state: true  # false 会跳过健康门（不触发 _health_fault），仅现场临时调试
+    health_topic: /lf/lowstate
+    health_timeout_sec: 2.0     # 收不到/过期按不允许运动（fail-safe）
+    battery_min_soc: 20.0       # bms_state.soc 百分比下限
+    battery_max_temp_c: 55.0    # max(bms_state.bq_ntc, mcu_ntc) 单位 °C
+    motor_max_temp_c: 75.0      # max(motor_state[].temperature) 单位 °C
+    fall_pitch_deg: 45.0        # IMU |pitch| 阈值（度）
+    fall_roll_deg: 45.0         # IMU |roll| 阈值（度）
+    fall_confirm_sec: 0.5       # 持续倾倒多久才判定（秒）
+
+    # ---- 运动授权门控（跨机心跳）----
+    arm_topic: /search/mode
+    arm_timeout_sec: 1.5
+
+    # ---- 机器人状态校验（error_code==100 Agile 才允许 Move）----
+    require_agile_state: true
+    state_topic: /sportmodestate
+    state_timeout_sec: 1.0
+    pose_grace_sec: 2.0
