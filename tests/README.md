@@ -193,7 +193,7 @@ python3 -m pytest tests/test_detector.py -v -p no:cacheprovider
 - 启动/停止脚本（`start_search.sh` 等）、进程崩溃/重启场景（search_manager 崩溃后 mux 的 1s 心跳超时是否在真实进程退出时及时生效）；
 - 任何涉及机器人运动的端到端闭环：巡航、扫视、追踪、到位趴下、急停、`/search/abort` 的实际物理效果；
 - 浏览器真实麦克风录音（`getUserMedia` / `MediaRecorder`、安全上下文、权限弹窗、15 s 自动停止）与 `http://192.168.123.20:8000`（非安全上下文）下的上传文件兜底，需在浏览器里人工/无头验证；
-- 真实 `voice.py`/whisper 对浏览器录音（webm/ogg/m4a）的完整识别与 `/search/trigger` 触发（本套测试只验证后端上传与任务编排；音频格式解码能力用 WSL 里 `decode_audio` 临时实验确认，不加载模型）。
+- 真实 `voice.py`/whisper 对浏览器录音（webm/ogg/m4a）的完整识别与 `/search/trigger` 触发（本套测试只验证后端上传与任务编排；音频格式解码能力用 WSL 里 `decode_audio` 临时验证确认，不加载模型）。
 
 ## 文件说明
 

@@ -95,7 +95,7 @@ launch 只能管本机进程，且 Humble/Foxy 不能混在一个 ROS 上下文�
 > 会每 0.2 s 发 `/search/mode`，所以真正使能后仍会被授权——**启动前必须确认真机
 > `state_code=100`（当前为 1001 Damping，bridge 会拒绝 Move）、旁边有人、遥控器在手**。
 
-### C-08 / H-05 / H-06 / H-07 软件实现（真机实测待做）
+### 安全功能实现
 
 - **H-07 健康门（go2_bridge）**：实测 Jetson 上 `/lf/lowstate` 与 `/lowstate` 均为
   `unitree_go/LowState`（各 2 个发布者）。字段：`bms_state.soc`（%）、
@@ -251,7 +251,7 @@ python3 -m py_compile src/go2_bringup/launch/*.launch.py src/go2_bringup/go2_bri
   `run_jetson_stack.sh`/`run_wsl_stack.sh`；新增的 `go2_bringup` 文件需先 `git add` 才会进同步清单。
   日常部署推荐：`bash scripts/deploy_sync.sh --only bringup --apply`（或 `--apply` 全量）。
 - 相机从 `d435i.launch.py` 改为直接 `Node(d435i_node)` 的说明见上（行为参数逐项一致）。
-- 2026-12-15 安全整改（H-09/H-12）：`jetson_stack.launch.py` 默认改为
+- 2026-12-15 更新：`jetson_stack.launch.py` 默认改为
   `enable_motion=false dry_run=true`（与 bridge/servo 节点默认一致；`start_search.sh` ⑤⑥ 仍显式
   `enable_motion:=true dry_run:=false`，保持真实使能行为）；`start_search.sh` 去掉固定 `sleep 40`，
   改为 WSL 就绪轮询（最多 90s：`/api/status` 200+JSON+stop/IDLE、mux/search_manager/web/detector/Nav2

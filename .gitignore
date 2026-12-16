@@ -7,13 +7,6 @@
 src-c/
 unitree_ros2-master/
 
-# ---- 本地开发笔记 / 临时记录（不随仓库发布）----
-待处理.md
-交接文档.md
-安全评审报告.md
-搜索闭环操作清单.md
-新建 文本文档.txt
-
 # ---- Python ----
 __pycache__/
 *.py[cod]

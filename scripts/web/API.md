@@ -166,7 +166,7 @@
 | `waypoints_total` | int | 任务启动时快照的航点数（`in_view` 不使用航点，为 `0`） |
 | `scan_points_total` | int | 当前任务已拆分出的扫视点总数（规划过程中递增；终态保留最后值；`in_view` 只做原地扫视，为 `0`） |
 | `nav_idx` | int | 当前目标扫视点的 **0-based** 下标（导航/扫视中；终态保留最后下标）。注意：与界面 1-based 编号差 1；`in_view` 不使用航点扫视点，为 `0` |
-| `target_valid` | bool | 当前 `/target/state.valid`（waypoint 模式在任务开始/结束时重置为 `false`；`in_view` 开始时保留当前视野目标，但内部仍按 `target_timeout_sec` 做新鲜度判断；结束时重置为 `false`。见 tests/README 的 H-04） |
+| `target_valid` | bool | 当前 `/target/state.valid`（waypoint 模式在任务开始/结束时重置为 `false`；`in_view` 开始时保留当前视野目标，但内部仍按 `target_timeout_sec` 做新鲜度判断；结束时重置为 `false`） |
 | `target_label` | string | 当前目标标签（`/target/state.label`，空为 `""`） |
 | `timeout_sec` | number | 任务级总超时上限（秒），来自 search_manager 参数 `task_timeout_sec`；`0` 表示该任务的总超时已禁用（默认 `1800` = 30 分钟） |
 | `estop` | bool | 急停锁存状态（与 `/api/status.estop` 同源，search_manager 写入 `/search/progress` 的 `estop` 字段；旧版后端可能没有该字段） |
@@ -495,7 +495,7 @@ py = height - (y - origin_y) / resolution      // 图片 y 轴向下
   mode=stop、state=IDLE（与旧流程一致）。
 - 保持不变的安全门控：`/search/trigger` 仍要求 IDLE + 词表非空 + 非急停锁存
   （`/target_query` 仍只注入）；`/search/abort` 仍锁存且只有 `/search/reset` 才清除；
-  `/search/estop` 变化立即发 + 0.5s 重发；目标新鲜度 `target_timeout_sec=1.5`（H-04）；
+  `/search/estop` 变化立即发 + 0.5s 重发；目标新鲜度 `target_timeout_sec=1.5`；
   任务总超时 `task_timeout_sec=1800`（`in_view` 从任务开始即计时）；tracking 120s；
   `/search/mode` 0.2s 心跳（IDLE→stop、SCAN→scan、TRACKING→servo）；scan 档仍走
   `/cmd_vel_scan` 并由 mux 选路；`start_parameter_services=False`（不以 ros2 param 做开关，
